@@ -1,0 +1,363 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Tahoma, "MS Sans Serif", Arial, sans-serif;
+  --font-mono: "Courier New", Consolas, monospace;
+}
+
+:root {
+  --bg-desktop: #C0C0C0;
+  --bg-window: #C0C0C0;
+  --bg-panel: #FFFFFF;
+  --bg-control: #C0C0C0;
+  --bg-alt-row: #F4F4F4;
+  --text-primary: #000000;
+  --text-active: #FFFFFF;
+  --text-muted: #404040;
+  --border-light: #FFFFFF;
+  --border-mid: #DFDFDF;
+  --border-shadow: #808080;
+  --border-dark: #404040;
+  --active-titlebar: #000080;
+  --inactive-titlebar: #808080;
+  --selection-bg: #000080;
+  --selection-fg: #FFFFFF;
+  --accent-milvita: #008080;
+  --status-green: #008000;
+  --status-yellow: #806000;
+  --status-red: #800000;
+  --status-gray: #606060;
+}
+
+* {
+  box-sizing: border-box;
+  border-radius: 0 !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-desktop);
+  color: var(--text-primary);
+  font-family: Tahoma, "MS Sans Serif", Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  -webkit-font-smoothing: none;
+  font-feature-settings: "tnum" 1;
+}
+
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-fg);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Windows 95 Classic 3D Bevel Surface System */
+@layer components {
+  .win95-window {
+    background-color: var(--bg-window);
+    border-top: 2px solid #FFFFFF;
+    border-left: 2px solid #FFFFFF;
+    border-right: 2px solid #404040;
+    border-bottom: 2px solid #404040;
+    box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #DFDFDF;
+  }
+
+  .win95-raised {
+    background-color: var(--bg-window);
+    border-top: 1px solid #FFFFFF;
+    border-left: 1px solid #FFFFFF;
+    border-right: 1px solid #404040;
+    border-bottom: 1px solid #404040;
+    box-shadow: inset -1px -1px 0 #808080;
+  }
+
+  .win95-sunken {
+    background-color: var(--bg-panel);
+    border-top: 1px solid #404040;
+    border-left: 1px solid #404040;
+    border-right: 1px solid #FFFFFF;
+    border-bottom: 1px solid #FFFFFF;
+    box-shadow: inset 1px 1px 0 #808080;
+  }
+
+  .win95-sunken-gray {
+    background-color: #C0C0C0;
+    border-top: 1px solid #808080;
+    border-left: 1px solid #808080;
+    border-right: 1px solid #FFFFFF;
+    border-bottom: 1px solid #FFFFFF;
+  }
+
+  .win95-titlebar {
+    background-color: var(--active-titlebar);
+    color: var(--text-active);
+    user-select: none;
+  }
+
+  .win95-titlebar-muted {
+    background-color: var(--inactive-titlebar);
+    color: var(--text-active);
+    user-select: none;
+  }
+
+  .win95-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    background-color: #C0C0C0;
+    color: #000000;
+    border-top: 1px solid #FFFFFF;
+    border-left: 1px solid #FFFFFF;
+    border-right: 1px solid #404040;
+    border-bottom: 1px solid #404040;
+    box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #DFDFDF;
+    font-family: Tahoma, "MS Sans Serif", Arial, sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 1.2;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .win95-btn:hover:not(:disabled) {
+    background-color: #CCCCCC;
+  }
+
+  .win95-btn:active:not(:disabled) {
+    border-top: 1px solid #404040;
+    border-left: 1px solid #404040;
+    border-right: 1px solid #FFFFFF;
+    border-bottom: 1px solid #FFFFFF;
+    box-shadow: inset 1px 1px 0 #808080;
+    padding-top: calc(0.25rem + 1px);
+  }
+
+  .win95-btn:disabled {
+    color: #808080;
+    text-shadow: 1px 1px 0 #FFFFFF;
+    cursor: not-allowed;
+  }
+
+  .win95-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    background-color: #000080;
+    color: #FFFFFF;
+    border-top: 1px solid #DFDFDF;
+    border-left: 1px solid #DFDFDF;
+    border-right: 1px solid #000000;
+    border-bottom: 1px solid #000000;
+    box-shadow: inset -1px -1px 0 #000040;
+    font-family: Tahoma, "MS Sans Serif", Arial, sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 1.2;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .win95-btn-primary:hover:not(:disabled) {
+    background-color: #103090;
+  }
+
+  .win95-btn-primary:active:not(:disabled) {
+    border-top: 1px solid #000000;
+    border-left: 1px solid #000000;
+    border-right: 1px solid #DFDFDF;
+    border-bottom: 1px solid #DFDFDF;
+  }
+
+  .win95-btn-primary:disabled {
+    background-color: #808080;
+    color: #DFDFDF;
+    cursor: not-allowed;
+  }
+
+  .win95-btn-lime {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    background-color: #008080;
+    color: #FFFFFF;
+    border-top: 1px solid #FFFFFF;
+    border-left: 1px solid #FFFFFF;
+    border-right: 1px solid #004040;
+    border-bottom: 1px solid #004040;
+    box-shadow: inset -1px -1px 0 #005555;
+    font-family: Tahoma, "MS Sans Serif", Arial, sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 1.2;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .win95-btn-lime:hover:not(:disabled) {
+    background-color: #009494;
+  }
+
+  .win95-btn-lime:active:not(:disabled) {
+    border-top: 1px solid #004040;
+    border-left: 1px solid #004040;
+    border-right: 1px solid #FFFFFF;
+    border-bottom: 1px solid #FFFFFF;
+  }
+
+  .win95-btn-lime:disabled {
+    background-color: #808080;
+    color: #DFDFDF;
+    cursor: not-allowed;
+  }
+
+  .win95-tab {
+    padding: 5px 12px;
+    background-color: #C0C0C0;
+    color: #000000;
+    border-top: 1px solid #FFFFFF;
+    border-left: 1px solid #FFFFFF;
+    border-right: 1px solid #404040;
+    border-bottom: 1px solid #808080;
+    font-size: 12px;
+    cursor: pointer;
+    position: relative;
+    top: 1px;
+  }
+
+  .win95-tab-active {
+    padding: 6px 12px 5px 12px;
+    background-color: #C0C0C0;
+    color: #000080;
+    font-weight: 700;
+    border-top: 2px solid #FFFFFF;
+    border-left: 1px solid #FFFFFF;
+    border-right: 1px solid #404040;
+    border-bottom: 1px solid #C0C0C0;
+    position: relative;
+    top: 1px;
+    z-index: 2;
+  }
+}
+
+.win95-btn:focus-visible,
+.win95-btn-primary:focus-visible,
+.win95-btn-lime:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 1px dotted #000000;
+  outline-offset: -3px;
+}
+
+/* Classic Win95 segmented navy progress bar */
+.win95-progress-track {
+  background-color: #FFFFFF;
+  border-top: 1px solid #404040;
+  border-left: 1px solid #404040;
+  border-right: 1px solid #FFFFFF;
+  border-bottom: 1px solid #FFFFFF;
+  height: 14px;
+  padding: 2px;
+}
+
+.win95-progress-fill {
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    #000080 0px,
+    #000080 8px,
+    #FFFFFF 8px,
+    #FFFFFF 10px
+  );
+}
+
+/* Thin crisp spreadsheet gridlines */
+.erp-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+  background-color: #FFFFFF;
+}
+
+.erp-table th {
+  background-color: #C0C0C0;
+  color: #000000;
+  border-top: 1px solid #FFFFFF;
+  border-left: 1px solid #FFFFFF;
+  border-right: 1px solid #808080;
+  border-bottom: 1px solid #404040;
+  padding: 5px 8px;
+  font-weight: 700;
+  font-size: 11px;
+  text-align: left;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.erp-table td {
+  border-right: 1px solid #D4D4D4;
+  border-bottom: 1px solid #D4D4D4;
+  padding: 4px 8px;
+  vertical-align: middle;
+}
+
+.erp-table tbody tr:hover td {
+  background-color: #E8F0F8;
+}
+
+.erp-table tbody tr.erp-row-selected td {
+  background-color: #000080 !important;
+  color: #FFFFFF !important;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Remove decorative pulsing animations for pure Win95 desktop feel */
+.animate-flow-dash,
+.animate-flow-dash-reverse,
+.win95-led-pulse,
+.animate-entry-highlight,
+.animate-entry-highlight-dark {
+  animation: none !important;
+}
+
+/* Classic Windows 95 scrollbars */
+* {
+  scrollbar-width: auto;
+  scrollbar-color: #C0C0C0 #DFDFDF;
+}
+
+::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+::-webkit-scrollbar-track {
+  background: #DFDFDF;
+  border: 1px solid #C0C0C0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C0C0C0;
+  border-top: 1px solid #FFFFFF;
+  border-left: 1px solid #FFFFFF;
+  border-right: 1px solid #404040;
+  border-bottom: 1px solid #404040;
+  box-shadow: inset -1px -1px 0 #808080;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B8B8B8;
+}

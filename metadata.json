@@ -1,0 +1,6 @@
+{
+  "name": "MILVITA COMMANDER",
+  "description": "Centralny system operacyjny zarządzania firmą MILVITA z zespołem wyspecjalizowanych agentów AI i orkiestracją procesów.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
